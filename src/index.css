@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-gr-dark: #00140c;
+  --color-gr-deep: #002415;
+  --color-gr-green: #00814c;
+  --color-gr-green-hover: #006b3f;
+  --color-gr-sage: #496358;
+  --color-gr-amber: #f5ad11;
+  --color-gr-neutral: #f2f2f2;
+  --color-gr-border: #d8d8d8;
+  --color-gr-muted: #626262;
+}
+
+:root {
+  --gr-dark: #00140c;
+  --gr-deep: #002415;
+  --gr-green: #00814c;
+  --gr-amber: #f5ad11;
+  --gr-neutral: #f2f2f2;
+  --gr-border: #d8d8d8;
+  --gr-muted: #626262;
+  --eco-header-height: 4.5rem;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: calc(var(--eco-header-height) + 1rem);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #00814c;
+    outline-offset: 2px;
+  }
+}
+
+/* Greenray rolling pill button animation */
+.gr-btn {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.gr-btn-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gr-btn-face {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.gr-btn-face-hover {
+  position: absolute;
+  inset: 0;
+  top: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.gr-btn:hover .gr-btn-track,
+.gr-btn:focus-visible .gr-btn-track {
+  transform: translateY(-100%);
+}
+
+/* Greenray rolling nav/footer text animation */
+.gr-roll-link {
+  position: relative;
+  display: inline-block;
+  height: 1.5rem;
+  line-height: 1.5rem;
+  overflow: hidden;
+}
+
+.gr-roll-link-inner {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gr-roll-link:hover .gr-roll-link-inner,
+.gr-roll-link:focus-visible .gr-roll-link-inner {
+  transform: translateY(-50%);
+}
+
+/* Greenray solution card left-to-right green fill sweep */
+.gr-solution-card {
+  position: relative;
+  overflow: hidden;
+  background-color: #f2f2f2;
+}
+
+.gr-solution-sweep {
+  position: absolute;
+  inset: 0;
+  background-color: #00814c;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
+}
+
+.gr-solution-card:hover .gr-solution-sweep,
+.gr-solution-card:focus-within .gr-solution-sweep {
+  transform: scaleX(1);
+}
+
+/* Greenray infinite marquee */
+@keyframes gr-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.gr-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: gr-marquee 30s linear infinite;
+}
+
+.gr-marquee-wrapper:hover .gr-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Greenray FAQ smooth grid accordion */
+.gr-faq-card {
+  display: grid;
+  grid-template-rows: auto 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1), padding-bottom 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gr-faq-card[data-open="true"] {
+  grid-template-rows: auto 1fr;
+}
+
+/* Hero subtle slow ambient zoom */
+@keyframes gr-hero-zoom {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.gr-hero-media {
+  animation: gr-hero-zoom 22s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .gr-marquee-track,
+  .gr-hero-media {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

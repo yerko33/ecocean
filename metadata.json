@@ -1,0 +1,6 @@
+{
+  "name": "Ecocean Chile — Educación Ambiental y Conservación en Chiloé",
+  "description": "Sitio web institucional de Ecocean Chile (@ecoceanchile), organización socioambiental dedicada a la educación ambiental, conservación de humedales, reciclaje comunitario y gestión cultural en Chiloé.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
